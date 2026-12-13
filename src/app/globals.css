@@ -23,6 +23,7 @@ html {
 
 body {
   margin: 0;
+  overflow-x: clip;
   color: var(--paper);
   background: var(--ink);
   font-family: var(--font-sans);
@@ -133,7 +134,7 @@ a:focus-visible,
   gap: clamp(24px, 3.5vw, 58px);
   min-height: min(860px, 100svh);
   align-items: center;
-  overflow: hidden;
+  overflow: visible;
   padding: 122px 5.2% 55px;
   border-bottom: 1px solid var(--line-dark);
 }
@@ -252,90 +253,152 @@ a:focus-visible,
 
 .hero__visual {
   position: relative;
+  align-self: stretch;
   width: 100%;
-  height: min(69svh, 650px);
-  min-height: 470px;
+  min-height: 590px;
+  margin-top: -34px;
+  margin-bottom: -36px;
   isolation: isolate;
 }
 
-.hero-scene {
+.hero-visual__atmosphere {
   position: absolute;
-  z-index: 1;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  background: radial-gradient(ellipse at 50% 50%, rgba(76, 137, 214, 0.18), transparent 66%);
+  z-index: 0;
+  inset: 0 -10%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 54% 48% at 50% 52%, rgba(76, 144, 232, 0.2), transparent 72%),
+    radial-gradient(ellipse 32% 28% at 50% 24%, rgba(102, 173, 255, 0.12), transparent 68%);
 }
 
-.hero-scene canvas {
-  width: 100% !important;
-  height: 100% !important;
-}
-
-.hero-portrait {
+.hero-lanyard-anchor {
   position: absolute;
-  z-index: 2;
-  inset: 0;
+  z-index: 3;
+  top: 0;
+  left: 50%;
+  width: 44px;
+  height: 4px;
+  border-radius: 0 0 3px 3px;
+  background: linear-gradient(90deg, rgba(102, 173, 255, 0.2), rgba(164, 206, 255, 0.78), rgba(102, 173, 255, 0.2));
+  box-shadow: 0 2px 14px rgba(102, 173, 255, 0.42);
+  transform: translateX(-50%);
   pointer-events: none;
 }
 
-.hero-portrait::before {
+.hero-lanyard-layer {
   position: absolute;
-  z-index: 0;
-  inset: 3% 1% 0;
-  background: url("/profile-cutout.png") center bottom / contain no-repeat;
-  content: "";
-  filter: blur(24px);
-  opacity: 0.2;
-  transform: scale(0.96) translateY(9px);
+  z-index: 6;
+  top: 88px;
+  bottom: -160px;
+  left: 50%;
+  width: 100vw;
+  transform: translateX(-50%);
+  pointer-events: none;
+  user-select: none;
 }
 
-.hero-portrait::after {
-  position: absolute;
-  z-index: 2;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 37%;
-  background: linear-gradient(
-    to bottom,
-    rgba(10, 18, 32, 0) 0%,
-    rgba(10, 18, 32, 0.5) 46%,
-    var(--ink) 100%
-  );
-  content: "";
+.hero-lanyard-layer canvas {
+  width: 100% !important;
+  height: 100% !important;
+  display: block;
 }
 
-.hero-portrait img {
+.hero-portrait-fallback {
+  position: absolute;
+  z-index: 1;
+  inset: 22% 18% 18%;
+  pointer-events: none;
+  transition: opacity 420ms ease;
+}
+
+.hero-portrait-fallback--hidden {
+  opacity: 0;
+}
+
+.hero-portrait-fallback img {
   z-index: 1;
   object-fit: contain;
   object-position: center bottom;
-  filter: drop-shadow(0 22px 48px rgba(44, 108, 184, 0.22));
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    #000 11%,
-    #000 89%,
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    #000 11%,
-    #000 89%,
-    transparent 100%
-  );
 }
 
-.hero-portrait__halo {
+.hero-stage-hud {
   position: absolute;
-  right: 6%;
-  bottom: 7%;
-  left: 6%;
-  height: 62%;
-  border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(68, 133, 214, 0.28), transparent 69%);
-  filter: blur(42px);
+  z-index: 4;
+  right: 0;
+  bottom: 18px;
+  left: 0;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.hero-badge-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 5px 6px 5px 13px;
+  border: 1px solid rgba(220, 234, 255, 0.14);
+  border-radius: 3px;
+  background: rgba(10, 18, 32, 0.74);
+  box-shadow: 0 12px 32px rgba(3, 8, 18, 0.45);
+  backdrop-filter: blur(14px);
+  pointer-events: auto;
+}
+
+.hero-stage-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  color: rgba(188, 206, 228, 0.76);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.hero-stage-hint svg {
+  color: var(--accent);
+}
+
+.hero-badge-divider {
+  width: 1px;
+  height: 14px;
+  background: rgba(220, 234, 255, 0.16);
+}
+
+.hero-flip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 26px;
+  padding: 0 10px;
+  border: 1px solid rgba(102, 173, 255, 0.34);
+  border-radius: 2px;
+  background: rgba(102, 173, 255, 0.12);
+  color: var(--paper);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+
+.hero-flip-btn:hover {
+  border-color: rgba(102, 173, 255, 0.65);
+  background: rgba(102, 173, 255, 0.24);
+}
+
+.hero-flip-btn:active {
+  transform: scale(0.96);
+}
+
+.hero-flip-btn svg {
+  color: var(--accent);
 }
 
 .journey {
@@ -1138,8 +1201,10 @@ a:focus-visible,
   }
 
   .hero__visual {
-    height: min(62svh, 560px);
-    min-height: 420px;
+    height: min(68svh, 580px);
+    min-height: 480px;
+    margin-top: -24px;
+    margin-bottom: -24px;
   }
 
   .journey,
@@ -1221,19 +1286,28 @@ a:focus-visible,
     font-size: 13px;
   }
 
+  .hero-lanyard-layer {
+    top: 70px;
+    bottom: -120px;
+  }
+
   .hero__visual {
-    width: min(100%, 500px);
-    height: clamp(300px, 43svh, 390px);
+    width: min(100%, 460px);
+    height: clamp(430px, 58svh, 520px);
     min-height: 0;
+    margin-top: 12px;
+    margin-bottom: 0;
+    border-top: 1px solid var(--line-dark);
     justify-self: center;
   }
 
-  .hero-portrait::after {
-    height: 31%;
+  .hero-stage-hud {
+    bottom: 8px;
   }
 
-  .hero-scene {
-    opacity: 0.75;
+  .hero-stage-hint,
+  .hero-flip-btn {
+    font-size: 8px;
   }
 
   .hero__meta {
